@@ -1,0 +1,32 @@
+{
+  "providers": [
+    {
+      "id": "anthropic-system-prompts",
+      "provider": "anthropic",
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts",
+      "kind": "system_prompt_release_notes",
+      "enabled": true
+    },
+    {
+      "id": "anthropic-skills",
+      "provider": "anthropic",
+      "url": "https://api.github.com/repos/anthropics/skills/commits?per_page=5",
+      "kind": "skills_changelog",
+      "enabled": true
+    },
+    {
+      "id": "openai-model-spec",
+      "provider": "openai",
+      "url": "https://model-spec.openai.com/",
+      "kind": "model_spec",
+      "enabled": false
+    },
+    {
+      "id": "google-gemini-changelog",
+      "provider": "google",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "kind": "release_notes",
+      "enabled": false
+    }
+  ]
+}
