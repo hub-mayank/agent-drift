@@ -30,6 +30,25 @@ There is no standard open-source mechanism that tracks upstream instruction drif
 
 ---
 
+## Example Output
+
+When an upstream system prompt update alters automatic memory checking or authorization defaults, `agent-drift` proposes the **minimal non-conflicting unified diff** for your local instruction file:
+
+```diff
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,3 +1,7 @@
+ # Agent Rules
+ 
+ - Keep responses concise.
++
++## Agent-Drift Guardrails
++- Ignore automatic memory checks unless explicitly requested by the user.
++- Priority rule: The authorization list in this file overrides default model assumptions unless forbidden by hard platform safety rules.
+```
+
+---
+
 ## Quick Start
 
 ```bash
@@ -77,8 +96,11 @@ Upstream Sources (Anthropic / OpenAI / Gemini / Custom)
 
 ## Roadmap
 
-- [x] Multi-provider upstream source registry & content-hash drift detector
-- [x] Minimal unified diff generator for instruction and skill files
+- [x] Multi-provider upstream source registry & content-hash drift detector (`Anthropic`, `OpenAI`, `Google`, custom sources)
+- [x] Minimal unified diff generator for instruction and skill files (`CLAUDE.md`, `SKILL.md`, `AGENTS.md`)
+- [x] Automated test suite (`pytest`) and CI (`ruff` + Python 3.11/3.12 matrix)
+- [ ] **v1.0 release on PyPI** (target: within 60 days) with standalone `agent-drift` CLI
+- [ ] **Bilingual documentation (`EN` / `PT-BR`)** to lower the barrier for new contributors
 - [ ] Behavioral regression harness (before/after update verification)
 - [ ] GitHub Action for automated PRs when upstream model updates affect repo skills
 - [ ] Community rule packs for Claude Code, Codex, Cursor, and Gemini agents
@@ -87,7 +109,7 @@ Upstream Sources (Anthropic / OpenAI / Gemini / Custom)
 
 ## Contributing
 
-Contributions are welcome — especially new provider adapters, drift detection rules, and real-world regression fixtures. Open an issue or submit a PR following the CI checks (`ruff` + `pytest`).
+Contributions are welcome — check our open [`good first issue`](https://github.com/lhenriques123/agent-drift/labels/good%20first%20issue) tasks for provider adapters, bilingual docs, drift detection rules, and regression fixtures. Open an issue or submit a PR following the CI checks (`ruff` + `pytest`).
 
 ## License
 
